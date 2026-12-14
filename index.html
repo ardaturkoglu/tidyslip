@@ -478,15 +478,16 @@
   </div>
 </footer>
 <script>
-// F0-1: no tracking here. The page only passes an allowlisted utm_source/utm_medium on to the Play link
+// F0-1: no tracking here. The page only passes an allowlisted utm_source/utm_medium/utm_campaign on to the Play link
 // (Play install referrer), and shows the "from a report" band for visitors who came from a report PDF.
 (function () {
   var q = new URLSearchParams(location.search);
   var ok = /^[a-z0-9_-]{1,30}$/;
-  var src = q.get('utm_source'), med = q.get('utm_medium');
+  var src = q.get('utm_source'), med = q.get('utm_medium'), cmp = q.get('utm_campaign');
   if (src === 'pdf') document.getElementById('from-report').hidden = false;
   if (!src || !ok.test(src)) return;
-  var ref = 'utm_source=' + src + (med && ok.test(med) ? '&utm_medium=' + med : '');
+  var ref = 'utm_source=' + src + (med && ok.test(med) ? '&utm_medium=' + med : '') +
+            (cmp && ok.test(cmp) ? '&utm_campaign=' + cmp : '');
   document.querySelectorAll('a[data-play]').forEach(function (a) {
     a.href = 'https://play.google.com/store/apps/details?id=com.tidyslip.app&referrer=' + encodeURIComponent(ref);
   });
