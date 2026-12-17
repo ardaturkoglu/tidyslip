@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tidyslip: Cleaning Report PDF App with Before &amp; After Photos</title>
+<meta name="description" content="Turn before and after photos and a room-by-room cleaning checklist into a PDF report for your clients. In-app camera, client sign-off with Pro. Android app. Works offline, no account, no subscription.">
+<link rel="canonical" href="https://ardaturkoglu.github.io/tidyslip/">
+<meta name="theme-color" content="#FFFBF3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111515" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tidyslip">
+<meta property="og:url" content="https://ardaturkoglu.github.io/tidyslip/">
+<meta property="og:title" content="Tidyslip: Cleaning Report PDF App">
+<meta property="og:description" content="Before and after photos and room checklists in one PDF report for your cleaning clients. Android, works offline, no account.">
+<meta property="og:image" content="https://ardaturkoglu.github.io/tidyslip/og-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tidyslip: before and after reports, ready to send. A PDF report page with before and after photos.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tidyslip: Cleaning Report PDF App">
+<meta name="twitter:description" content="Before and after photos and room checklists in one PDF report for your cleaning clients.">
+<meta name="twitter:image" content="https://ardaturkoglu.github.io/tidyslip/og-v2.jpg">
+<meta name="twitter:image:alt" content="Tidyslip: before and after reports, ready to send. A PDF report page with before and after photos.">
+
+<!-- No offers or aggregateRating on purpose: there is no verified rating, and the price varies by country in Google Play. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tidyslip",
+  "alternateName": "Tidyslip: Cleaning Report PDF",
+  "operatingSystem": "Android",
+  "applicationCategory": "BusinessApplication",
+  "description": "Create PDF cleaning reports with before and after photos, room-by-room checklists and notes. In-app camera with a before-photo overlay. Works offline without an account.",
+  "url": "https://ardaturkoglu.github.io/tidyslip/",
+  "image": "https://ardaturkoglu.github.io/tidyslip/og-v2.jpg",
+  "screenshot": "https://ardaturkoglu.github.io/tidyslip/img/v2-01-report-preview-free.webp",
+  "inLanguage": ["en", "pt-BR", "es", "de", "fr"],
+  "author": { "@type": "Person", "name": "Arda Türkoğlu" }
+}
+</script>
+
+<style>
+  :root {
+    --bg: #FFFBF3;
+    --surface-low: #FDF7E7;
+    --surface: #F7F1E2;
+    --surface-high: #F1EBDC;
+    --fg: #1E1C17;
+    --muted: #4D4A42;
+    --primary: #04484E;
+    --on-primary: #FFFFFF;
+    --primary-container: #BFE9EC;
+    --on-primary-container: #00363B;
+    --accent: #FC6753;
+    --on-accent: #1E1C17;
+    --outline: #7C776C;
+    --outline-variant: #D3CCBC;
+    --radius-card: 16px;
+    --radius-img: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111515;
+      --surface-low: #191D1D;
+      --surface: #1D2121;
+      --surface-high: #272B2B;
+      --fg: #E6E2D6;
+      --muted: #C5C1B5;
+      --primary: #83D3DB;
+      --on-primary: #00363B;
+      --primary-container: #04484E;
+      --on-primary-container: #BFE9EC;
+      --outline: #8F8B80;
+      --outline-variant: #444948;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-wrap: break-word;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--primary); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .skip {
+    position: absolute; left: 16px; top: -48px; z-index: 10;
+    background: var(--primary); color: var(--on-primary);
+    padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 600;
+  }
+  .skip:focus { top: 12px; }
+
+  header.top { padding: 16px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2rem, 1.3rem + 3.4vw, 3.1rem); font-weight: 700; }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); font-weight: 650; }
+  h3 { font-size: 1.1rem; font-weight: 650; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 36em; }
+  .muted { color: var(--muted); }
+
+  section { padding: 48px 0; }
+  section + section { border-top: 1px solid var(--outline-variant); }
+
+  /* Hero */
+  .hero { padding: 16px 0 48px; }
+  .hero-grid { display: grid; gap: 32px; align-items: center; }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 12px 28px; margin: 12px 0 12px;
+    background: var(--primary); color: var(--on-primary);
+    border-radius: 999px; font-weight: 650; font-size: 1.05rem; text-decoration: none;
+  }
+  .cta:hover { text-decoration: underline; }
+  .cta svg { width: 20px; height: 20px; flex: none; }
+  /* Official badge (play.google.com/intl/en_us/badges, unaltered); its PNG has built-in padding, offset so the art lines up with the text. */
+  .play-badge { display: inline-block; margin: 4px 0 0 -13px; }
+  .play-badge img { display: block; height: 80px; width: auto; }
+  .beta-steps { margin: 12px 0 0; font-size: .95rem; max-width: 46ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .facts li {
+    font-size: 0.9rem; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+    background: var(--surface-high); color: var(--fg);
+  }
+  .facts li.accent { background: var(--accent); color: var(--on-accent); }
+
+  .shot {
+    margin: 0 auto; max-width: 300px; border-radius: var(--radius-img); overflow: hidden;
+    border: 1px solid var(--outline-variant); background: var(--surface-low);
+  }
+  figure { margin: 0; }
+  figcaption { font-size: 0.9rem; color: var(--muted); text-align: center; margin-top: 12px; max-width: 300px; margin-left: auto; margin-right: auto; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+  .steps li {
+    position: relative; background: var(--surface); border-radius: var(--radius-card);
+    padding: 16px 16px 16px 72px; counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 16px; top: 16px;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; font-size: 1.1rem;
+    background: var(--accent); color: var(--on-accent);
+  }
+  .steps h3 { margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  .split { display: grid; gap: 32px; align-items: center; }
+
+  /* Features */
+  .features { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+  .features li { background: var(--surface); border-radius: var(--radius-card); padding: 16px; }
+  .features h3 { margin-bottom: 4px; font-size: 1.05rem; }
+  .features p { margin: 0; color: var(--muted); }
+
+  /* Callouts */
+  .panel {
+    background: var(--primary-container); color: var(--on-primary-container);
+    border-radius: 20px; padding: 24px 20px;
+  }
+  .panel h2 { color: inherit; }
+  .panel a { color: inherit; font-weight: 600; }
+  .panel ul { margin: 0 0 12px; padding-left: 1.25rem; }
+  .panel li { margin-bottom: 6px; }
+
+  .pro-groups { display: grid; gap: 12px; margin: 24px 0 0; }
+  .pro-groups div { background: var(--surface); border-radius: var(--radius-card); padding: 16px; }
+  .pro-groups h3 { margin-bottom: 6px; font-size: 1.05rem; }
+  .pro-groups ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  .pro-groups li { margin-bottom: 4px; }
+  .shots { display: grid; gap: 24px; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .shots .shot { max-width: 260px; }
+  .price-list { margin: 16px 0 0; padding-left: 1.25rem; }
+  .price-list li { margin-bottom: 8px; }
+
+  /* FAQ */
+  .faq { margin-top: 24px; display: grid; gap: 12px; }
+  .faq div { background: var(--surface); border-radius: var(--radius-card); padding: 16px; }
+  .faq h3 { margin-bottom: 6px; font-size: 1.05rem; }
+  .faq p { margin: 0; color: var(--muted); }
+
+  footer.site { padding: 32px 0 48px; border-top: 1px solid var(--outline-variant); color: var(--muted); font-size: 0.95rem; }
+  footer.site ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer.site a { display: inline-block; padding: 4px 0; }
+  .small { font-size: 0.85rem; }
+  /* F0-1: shown only when the page was opened from the note in a report PDF (?utm_source=pdf). */
+  .from-report { background: var(--primary-container); color: var(--on-primary-container); padding: 12px 0; font-weight: 600; }
+  .from-report a { color: inherit; }
+  .cta.secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0 12px; }
+
+  @media (min-width: 768px) {
+    section { padding: 72px 0; }
+    .hero { padding: 24px 0 72px; }
+    .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 48px; }
+    .split { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .split.reverse > :first-child { order: 2; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .faq { grid-template-columns: 1fr 1fr; }
+    .pro-groups { grid-template-columns: 1fr 1fr 1fr; }
+    .panel { padding: 40px; }
+  }
+  @media (min-width: 1000px) {
+    .features { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Tidyslip home">
+      <img src="img/icon-96.webp" width="40" height="40" alt="">
+      <span>Tidyslip</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="from-report" id="from-report" hidden>
+    <div class="wrap">You opened this from a cleaning report. <a href="#hosts">What is this report?</a></div>
+  </div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">Cleaning reports with before &amp; after photos, as one PDF</h1>
+        <p class="lead">Take the photos in the app, tick off the tasks in each room, see what’s missing, and send a multi-page PDF report before you leave the job. Made for house cleaners and small cleaning businesses.</p>
+        <!-- L0 sürümü (BRIEF karar 25): production'da herkese açık. Play linki `data-play` ile utm'yi alır; varsayılan landing/web. -->
+        <a class="play-badge" id="play" data-play href="https://play.google.com/store/apps/details?id=com.tidyslip.app&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dweb">
+          <img src="img/google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+        </a>
+        <p class="beta-steps">Your first 3 reports are free. Pro is a one-time purchase, with no subscription and no account.</p>
+        <ul class="facts" aria-label="Key facts">
+          <li class="accent">Android</li>
+          <li>Works offline</li>
+          <li>No account</li>
+          <li>No subscription</li>
+          <li>English, Português, Español, Deutsch, Français, Türkçe</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="shot">
+          <img src="img/v2-01-report-preview-free.webp" width="600" height="1067" fetchpriority="high"
+               alt="Report preview in Tidyslip: page 1 of a PDF for the Henderson family with a kitchen checklist and before and after photos, above Other options and Send report buttons.">
+        </div>
+        <figcaption>Real app screen. Business and client names are fictional; photos are illustrative.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="wrap split reverse">
+      <div>
+        <h2 id="how-title">Three steps after every cleaning job</h2>
+        <ol class="steps">
+          <li>
+            <h3>Take the before photos</h3>
+            <p>Start a job with a ready-made checklist (Standard, Deep or Move-out), then use the in-app camera or pick photos from your gallery.</p>
+          </li>
+          <li>
+            <h3>Clean room by room</h3>
+            <p>Tick off each task as you go: kitchen, bathroom, office, or whatever you name the room.</p>
+          </li>
+          <li>
+            <h3>Take the after photos and send</h3>
+            <p>A see-through copy of the before photo helps you match the same angle. Then check what’s missing, add a message for your client and send the PDF.</p>
+          </li>
+        </ol>
+      </div>
+      <figure>
+        <div class="shot">
+          <img src="img/v2-02-camera-after-ghost.webp" width="600" height="1067" loading="lazy" decoding="async"
+               alt="Tidyslip camera taking the kitchen After photo, with a faint overlay of the before photo at 35 percent to line up the same angle.">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">In the free version</h2>
+      <p class="lead">Everything you need to show a client what was done, and nothing you have to sign up for.</p>
+      <ul class="features">
+        <li><h3>Your business name on every report</h3><p>Set it once; it sits at the top of each PDF.</p></li>
+        <li><h3>Room-by-room jobs</h3><p>Before and after photo pairs, captions and a task checklist for each room.</p></li>
+        <li><h3>Ready-made checklists</h3><p>Standard, Deep and Move-out checklists you can edit for each job.</p></li>
+        <li><h3>Recent clients</h3><p>A new job for a client you’ve served before takes a few taps.</p></li>
+        <li><h3>A real multi-page PDF</h3><p>Preview every page before you send. Long jobs continue on extra pages without cutting photos in half.</p></li>
+        <li><h3>Send your way</h3><p>Send with any app on your phone, send again in one tap with the app you used last time, save the PDF to a folder, or print it.</p></li>
+        <li><h3>Before/after images to share</h3><p>A photo pair side by side, as a post (4:5) or story (9:16), with a small “Made with Tidyslip” line.</p></li>
+        <li><h3>Backup and restore</h3><p>All jobs and original photos in one zip file, for the same or a new phone.</p></li>
+        <li><h3>Sample job</h3><p>Open a finished example report before you start your own.</p></li>
+        <li><h3>Light and dark theme</h3><p>Follows your phone’s setting.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="pro-title">
+    <div class="wrap">
+      <h2 id="pro-title">Tidyslip Pro: your business on every report</h2>
+      <p class="lead">A one-time purchase. No subscription.</p>
+      <div class="pro-groups">
+        <div>
+          <h3>Your brand</h3>
+          <ul>
+            <li>Your logo and contact details on every report, with a “Book your next clean” line on the last page.</li>
+            <li>Your review link and a QR code at the end of each report.</li>
+            <li>No “Created with Tidyslip” note.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Your clients</h3>
+          <ul>
+            <li>Client sign-off: your client signs on your phone and the signature is added to the last page.</li>
+            <li>Before/after images with your logo instead of the “Made with Tidyslip” line.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Your time</h3>
+          <ul>
+            <li>Duplicate a job for repeat clients, with its rooms and tasks.</li>
+            <li>Save your own checklists and use them again.</li>
+            <li>More checklists: Vacation rental, Office and Post-construction.</li>
+            <li>Unlimited reports.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="shots">
+        <figure>
+          <div class="shot">
+            <img src="img/v2-05-report-pro-page1.webp" width="600" height="1067" loading="lazy" decoding="async"
+                 alt="Pro report page 1 with the Quillbright Cleaning name, logo and contact line in the header.">
+          </div>
+          <figcaption>Your logo and contact details</figcaption>
+        </figure>
+        <figure>
+          <div class="shot">
+            <img src="img/v2-06-report-pro-closing.webp" width="600" height="1067" loading="lazy" decoding="async"
+                 alt="Last page of a Pro report with the client sign-off, a review QR code and a Book your next clean line.">
+          </div>
+          <figcaption>Client sign-off and review QR code</figcaption>
+        </figure>
+        <figure>
+          <div class="shot">
+            <img src="img/v2-07-pair-image-pro.webp" width="600" height="1067" loading="lazy" decoding="async"
+                 alt="Before and after image of an oven, side by side, with the Quillbright Cleaning logo and name below.">
+          </div>
+          <figcaption>Before/after images with your logo</figcaption>
+        </figure>
+      </div>
+      <p class="muted small" style="margin-top:16px">Business and client names in these screens are fictional; photos are illustrative.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="panel">
+        <h2 id="privacy-title">Works offline. Your jobs stay on your phone.</h2>
+        <p>Tidyslip works without an internet connection and without signing up. Your jobs, client details, signatures and photos stay on your phone unless you send a report or a backup yourself. Photos taken in Tidyslip are not added to your gallery and carry no location. Ads appear only if you choose to watch one for an extra report, never with Pro or during the free trial.</p>
+        <p>Tidyslip sends usage and crash data to improve the app, never your jobs, clients or photos, and you can turn this off in Settings. Buying or restoring Pro needs an internet connection. <a href="privacy.html">Read the privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pricing-title">
+    <div class="wrap">
+      <h2 id="pricing-title">3 free reports, then a one-time upgrade</h2>
+      <ul class="price-list">
+        <li>Your first <strong>3 report exports are free</strong>. Sharing the same unchanged report again doesn’t use another one.</li>
+        <li>The sample job’s report never uses your free exports.</li>
+        <li><strong><a href="#pro-title">Tidyslip Pro</a></strong> is a <strong>one-time purchase</strong>: unlimited reports plus your brand on every report, client sign-off and more. No subscription. The price for your country is shown in Google Play and in the app before you buy.</li>
+        <li>Opening, editing and backing up your jobs always stays free. Bought Pro before? Use “Restore purchases” with the same Google Play account.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hosts" aria-labelledby="hosts-title">
+    <div class="wrap">
+      <h2 id="hosts-title">Got a report made with Tidyslip?</h2>
+      <p class="lead">Your cleaner sent you a PDF: each room’s checklist, before and after photos, and any issues they noted, such as damage, supplies running low or items left behind. It opens on any phone or computer. You don’t need the app to read it.</p>
+      <h3>Want a report like this after every clean?</h3>
+      <p>Tidyslip is an Android app for cleaners. The first 3 reports are free, with no account and no subscription. Send this page to your cleaner:</p>
+      <div class="cta-row">
+        <a class="cta" id="host-whatsapp" href="https://wa.me/?text=Could%20you%20send%20me%20a%20before%20and%20after%20photo%20report%20like%20this%20after%20each%20clean%3F%20https%3A%2F%2Fardaturkoglu.github.io%2Ftidyslip%2F%3Futm_source%3Dhost%26utm_medium%3Dshare">Send to my cleaner on WhatsApp</a>
+        <a class="cta secondary" href="mailto:?subject=Cleaning%20report%20after%20each%20clean&amp;body=Could%20you%20send%20me%20a%20before%20and%20after%20photo%20report%20like%20this%20after%20each%20clean%3F%20https%3A%2F%2Fardaturkoglu.github.io%2Ftidyslip%2F%3Futm_source%3Dhost%26utm_medium%3Dshare">Send by email</a>
+      </div>
+      <p class="small">Are you the cleaner? <a data-play href="https://play.google.com/store/apps/details?id=com.tidyslip.app&amp;referrer=utm_source%3Dlanding">Get Tidyslip on Google Play</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Questions about the cleaning report app</h2>
+      <div class="faq">
+        <div>
+          <h3>Can I make a cleaning report PDF without an account?</h3>
+          <p>Yes. There is no sign-up. Pro is tied to your Google Play account, and you can restore it with “Restore purchases”.</p>
+        </div>
+        <div>
+          <h3>Does it work without internet?</h3>
+          <p>Yes, for creating jobs, previewing and exporting reports. Buying or restoring Pro needs a connection.</p>
+        </div>
+        <div>
+          <h3>Can I use before and after photos I already took?</h3>
+          <p>Yes. Take photos with the in-app camera or add them from your phone’s gallery; each pair sits side by side.</p>
+        </div>
+        <div>
+          <h3>Is there an iPhone version?</h3>
+          <p>Not at the moment. Tidyslip is available for Android. Your clients can open the PDF reports on any phone or computer.</p>
+        </div>
+        <div>
+          <h3>Are the dates and photos in the report verified?</h3>
+          <p>No. A Tidyslip report is a simple record you create and share. Dates, photos and sign-offs come from you and your phone. They are not independently verified or certified.</p>
+        </div>
+        <div>
+          <h3>Is the client sign-off legally binding?</h3>
+          <p>No. It shows your client saw the report. It isn’t a legal contract and isn’t verified.</p>
+        </div>
+        <div>
+          <h3>Do my clients need the app?</h3>
+          <p>No. They get a PDF that opens on any phone or computer.</p>
+        </div>
+        <div>
+          <h3>Is Pro a subscription?</h3>
+          <p>No. Pro is a one-time purchase tied to your Google Play account.</p>
+        </div>
+        <div>
+          <h3>Can I add my review link?</h3>
+          <p>Yes, with Pro. Your link and a QR code appear at the end of each report, with a neutral “How did we do?” line.</p>
+        </div>
+        <div>
+          <h3>Which languages does Tidyslip support?</h3>
+          <p>The app and its PDF reports are available in English, Portuguese (Brazil), Spanish (Latin America and Spain), German and French.</p>
+        </div>
+        <div>
+          <h3>Does Tidyslip collect my data?</h3>
+          <p>Only usage and crash data, which you can turn off in Settings, and an anonymous ID to check Pro. Your jobs, clients and photos are never sent. See the <a href="privacy.html">privacy policy</a>.</p>
+        </div>
+        <div>
+          <h3>How do I move my cleaning jobs to a new phone?</h3>
+          <p>Use “Back up all jobs” in Settings to save a zip file, then “Restore from backup” on the new phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <ul>
+      <li><a href="cleaning-report-template.html">Cleaning report template</a></li>
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li>Support: <a href="mailto:turkogluarda0@gmail.com">turkogluarda0@gmail.com</a></li>
+    </ul>
+    <p>© 2026 Arda Türkoğlu</p>
+    <p class="small">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+<script>
+// F0-1: no tracking here. The page only passes an allowlisted utm_source/utm_medium/utm_campaign on to the Play link
+// (Play install referrer), and shows the "from a report" band for visitors who came from a report PDF.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ok = /^[a-z0-9_-]{1,30}$/;
+  var src = q.get('utm_source'), med = q.get('utm_medium'), cmp = q.get('utm_campaign');
+  if (src === 'pdf') document.getElementById('from-report').hidden = false;
+  if (!src || !ok.test(src)) return;
+  var ref = 'utm_source=' + src + (med && ok.test(med) ? '&utm_medium=' + med : '') +
+            (cmp && ok.test(cmp) ? '&utm_campaign=' + cmp : '');
+  document.querySelectorAll('a[data-play]').forEach(function (a) {
+    a.href = 'https://play.google.com/store/apps/details?id=com.tidyslip.app&referrer=' + encodeURIComponent(ref);
+  });
+})();
+</script>
+</body>
+</html>
